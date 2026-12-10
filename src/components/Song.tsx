@@ -1,8 +1,7 @@
-import songImage from '@assets/images/music-cover.webp?url';
+import songImage from "@assets/images/music-cover.webp?url";
+import { PreviewTrigger } from "@components/PreviewTrigger.tsx";
 
-import { PreviewTrigger } from './PreviewTrigger.tsx';
-
-const songUrl = 'https://music.apple.com/fr/album/til-the-morning/1767985858?i=1767987064';
+const songUrl = "https://music.apple.com/fr/album/til-the-morning/1767985858?i=1767987064";
 
 interface Props {
   description: string;
@@ -19,11 +18,11 @@ export function Song({ description, title }: Props) {
           rel="noopener noreferrer"
           target="_blank"
         >
-          <div className="relative overflow-hidden bg-popover-muted p-1 pr-4 group-hover:bg-popover-secondary">
-            <div className="absolute -bottom-2 -left-3.5 size-16 shrink-0 animate-[spin_2.8s_linear_infinite] overflow-hidden rounded-full border border-border">
+          <div className="bg-popover-muted group-hover:bg-popover-secondary relative overflow-hidden p-1 pr-4">
+            <div className="border-border absolute -bottom-2 -left-3.5 size-16 shrink-0 animate-[spin_2.8s_linear_infinite] overflow-hidden rounded-full border">
               <img
                 alt="Royal Otis (Til The Morning)"
-                className="relative z-1 scale-[1.05]"
+                className="relative z-1 scale-105"
                 decoding="async"
                 draggable="false"
                 height="100"
@@ -32,7 +31,7 @@ export function Song({ description, title }: Props) {
                 width="100"
               />
 
-              <div className="absolute top-1/2 left-1/2 z-2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-background shadow-[inset_0_0_0_1px_#fff,inset_0_0_0_4px_#ababa9]"></div>
+              <div className="bg-background absolute top-1/2 left-1/2 z-2 size-4 -translate-1/2 rounded-full shadow-[inset_0_0_0_1px_#fff,inset_0_0_0_4px_#ababa9]"></div>
             </div>
 
             <div className="flex flex-col -space-y-0.5 pt-0.5 pb-1 pl-15">
@@ -44,7 +43,7 @@ export function Song({ description, title }: Props) {
                 </span>
               </div>
 
-              <p className="text-xs text-muted-foreground">Royal Otis</p>
+              <p className="text-muted-foreground text-xs">Royal Otis</p>
             </div>
           </div>
 

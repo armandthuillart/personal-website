@@ -5,17 +5,17 @@ interface Props {
 
 const { title } = Astro.props;
 
-const videos = import.meta.glob<string>('/src/assets/videos/work/*.mp4', {
+const videos = import.meta.glob<string>("/src/assets/videos/work/*.mp4", {
   eager: true,
-  import: 'default',
+  import: "default",
 });
-const posters = import.meta.glob<ImageMetadata>('/src/assets/videos/work/*-poster.jpg', {
+const posters = import.meta.glob<ImageMetadata>("/src/assets/videos/work/*-poster.jpg", {
   eager: true,
-  import: 'default',
+  import: "default",
 });
 
 const selected = Object.entries(videos).map(([path, video]) => {
-  const poster = path.replace('.mp4', '-poster.jpg');
+  const poster = path.replace(".mp4", "-poster.jpg");
   const image = posters[poster];
   if (!image) throw new Error(`Missing poster: ${poster}`);
   return {
@@ -31,7 +31,7 @@ const selected = Object.entries(videos).map(([path, video]) => {
     {selected.map(({ image, video }, index) => (
       <video
         autoplay
-        class="aspect-video w-130 max-w-[calc(100vw-80px)] shrink-0 cursor-sw-resize snap-start overflow-hidden border border-border-subtle bg-muted object-cover"
+        class="border-border-subtle bg-muted aspect-video w-130 max-w-[calc(100vw-80px)] shrink-0 cursor-sw-resize snap-start overflow-hidden border object-cover"
         loop
         muted
         playsinline
@@ -45,11 +45,11 @@ const selected = Object.entries(videos).map(([path, video]) => {
 
 <script>
   const siblings = {
-    ArrowLeft: 'previousElementSibling',
-    ArrowRight: 'nextElementSibling',
+    ArrowLeft: "previousElementSibling",
+    ArrowRight: "nextElementSibling",
   } as const;
 
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener("keydown", (event) => {
     const { key, target } = event;
     if (!(target instanceof HTMLVideoElement) || !(key in siblings)) return;
 
@@ -62,12 +62,12 @@ const selected = Object.entries(videos).map(([path, video]) => {
     next.focus({ preventScroll: true });
   });
 
-  document.addEventListener('focusin', ({ target }) => {
-    if (!(target instanceof HTMLVideoElement) || !target.matches(':focus-visible')) return;
+  document.addEventListener("focusin", ({ target }) => {
+    if (!(target instanceof HTMLVideoElement) || !target.matches(":focus-visible")) return;
     target.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-      inline: 'start',
+      behavior: "smooth",
+      block: "nearest",
+      inline: "start",
     });
   });
 </script>

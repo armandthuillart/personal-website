@@ -1,5 +1,5 @@
 ---
-import { getPosts } from '../lib/posts';
+import { getPosts } from "@lib/posts";
 
 interface Props {
   label: string;
@@ -23,8 +23,8 @@ const posts = await getPosts(lang);
       <a class="group flex h-9 items-center gap-7 sm:gap-9" href={post.url}>
         <p
           class:list={[
-            'tabular-nums',
-            post.year === posts[index - 1]?.year ? 'opacity-0' : 'opacity-70',
+            "tabular-nums",
+            post.year === posts[index - 1]?.year ? "opacity-0" : "opacity-70",
           ]}
         >
           {post.year}
@@ -48,14 +48,14 @@ const posts = await getPosts(lang);
 
 <script>
   const siblings = {
-    ArrowDown: 'nextElementSibling',
-    ArrowUp: 'previousElementSibling',
+    ArrowDown: "nextElementSibling",
+    ArrowUp: "previousElementSibling",
   } as const;
 
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener("keydown", (event) => {
     const { key, target } = event;
     if (!(target instanceof HTMLAnchorElement) || !(key in siblings)) return;
-    if (!target.parentElement?.matches('[data-posts]')) return;
+    if (!target.parentElement?.matches("[data-posts]")) return;
 
     const next = target[siblings[key as keyof typeof siblings]];
     if (!(next instanceof HTMLAnchorElement)) return;

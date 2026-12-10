@@ -1,36 +1,35 @@
 ---
-import { Font } from 'astro:assets';
-import { i18n } from 'astro:config/client';
-import { getEntry, render } from 'astro:content';
-import { getAbsoluteLocaleUrl, getRelativeLocaleUrl, toCodes } from 'astro:i18n';
-
-import '@styles/global.css';
-import Anchor from '../components/Anchor.astro';
-import { getPosts } from '../lib/posts.ts';
+import "@styles/global.css";
+import Anchor from "@components/Anchor.astro";
+import { getPosts } from "@lib/posts.ts";
+import { Font } from "astro:assets";
+import { i18n } from "astro:config/client";
+import { getEntry, render } from "astro:content";
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl, toCodes } from "astro:i18n";
 
 const { lang } = Astro.locals;
 const locales = toCodes(i18n?.locales ?? []);
 
-const page = Astro.params.slug?.split('/').slice(1).join('/') || 'index';
+const page = Astro.params.slug?.split("/").slice(1).join("/") || "index";
 const getLocaleUrl = (locale: string) =>
-  getAbsoluteLocaleUrl(locale, page === 'index' ? undefined : page);
+  getAbsoluteLocaleUrl(locale, page === "index" ? undefined : page);
 
-const entry = await getEntry('content', `${page}.${lang}`);
-if (!entry) return Astro.rewrite('/404');
+const entry = await getEntry("content", `${page}.${lang}`);
+if (!entry) return Astro.rewrite("/404");
 
 const { Content } = await render(entry);
 const { date, description, title } = entry.data;
 
 const labels: Record<string, { back: string; next: string; previous: string }> = {
   en: {
-    back: 'Go back',
-    next: 'Next',
-    previous: 'Previous',
+    back: "Go back",
+    next: "Next",
+    previous: "Previous",
   },
   fr: {
-    back: 'Retour',
-    next: 'Suivant',
-    previous: 'Précédent',
+    back: "Retour",
+    next: "Suivant",
+    previous: "Précédent",
   },
 };
 
@@ -55,20 +54,20 @@ const olderPost = index === -1 ? undefined : posts[index + 1];
     {locales.map((locale) => (
       <link rel="alternate" hreflang={locale} href={getLocaleUrl(locale)} />
     ))}
-    {page === 'index' && (
+    {page === "index" && (
       <link
         rel="alternate"
         hreflang="x-default"
-        href={new URL('/', Astro.site ?? Astro.url).toString()}
+        href={new URL("/", Astro.site ?? Astro.url).toString()}
       />
     )}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
   </head>
 
-  <body class="bg-background font-serif leading-snug text-foreground antialiased">
-    <main class="relative z-10 mx-auto mt-8 mb-16 max-w-content px-gutter sm:mt-48 sm:mb-32">
+  <body class="bg-background text-foreground font-serif leading-snug antialiased">
+    <main class="max-w-content px-gutter relative z-10 mx-auto mt-8 mb-16 sm:mt-48 sm:mb-32">
       <article>
-        {page === 'index' ? (
+        {page === "index" ? (
           <div class="flex flex-col gap-12 sm:gap-20">
             <Content components={{ a: Anchor }} />
           </div>
@@ -78,7 +77,7 @@ const olderPost = index === -1 ? undefined : posts[index + 1];
               <div class="flex flex-col gap-8">
                 <aside class="min-[1146px]:fixed min-[1146px]:top-0 min-[1146px]:translate-x-[max(-360px,-23vw)] min-[1146px]:translate-y-44">
                   <a
-                    class="inline-flex items-center gap-1 text-sm text-muted-foreground hover:opacity-60"
+                    class="text-muted-foreground inline-flex items-center gap-1 text-sm hover:opacity-60"
                     href={getRelativeLocaleUrl(lang)}
                   >
                     <span class="font-[system-ui]">←</span>
@@ -88,8 +87,8 @@ const olderPost = index === -1 ? undefined : posts[index + 1];
 
                 <header class="flex flex-col gap-0.5">
                   <h1>{title}</h1>
-                  <time class="leading-none text-muted-foreground" datetime={date.toISOString()}>
-                    {date.toLocaleDateString(lang, { month: 'long', year: 'numeric' })}
+                  <time class="text-muted-foreground leading-none" datetime={date.toISOString()}>
+                    {date.toLocaleDateString(lang, { month: "long", year: "numeric" })}
                   </time>
                 </header>
               </div>
@@ -104,14 +103,14 @@ const olderPost = index === -1 ? undefined : posts[index + 1];
             <nav class="flex justify-between">
               {olderPost && (
                 <a class="flex flex-col hover:opacity-60" href={olderPost.url}>
-                  <span class="leading-none text-muted-foreground">{previous}</span>
+                  <span class="text-muted-foreground leading-none">{previous}</span>
                   <p>{olderPost.title}</p>
                 </a>
               )}
 
               {newerPost && (
                 <a class="ml-auto flex flex-col items-end hover:opacity-60" href={newerPost.url}>
-                  <span class="leading-none text-muted-foreground">{next}</span>
+                  <span class="text-muted-foreground leading-none">{next}</span>
                   <p>{newerPost.title}</p>
                 </a>
               )}

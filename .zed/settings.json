@@ -7,40 +7,58 @@
     "CSS": {
       "format_on_save": "on",
       "formatter": [{ "language_server": { "name": "oxfmt" } }],
-      "language_servers": ["oxfmt", "tailwindcss-intellisense-css"]
+      "language_servers": ["tailwindcss-intellisense-css", "oxfmt"]
     },
     "HTML": {
       "format_on_save": "on",
       "formatter": [{ "language_server": { "name": "oxfmt" } }]
+    },
+    "JSON": {
+      "format_on_save": "on",
+      "formatter": [{ "language_server": { "name": "oxfmt" } }],
+      "language_servers": ["json-language-server", "oxfmt", "..."]
+    },
+    "JSONC": {
+      "format_on_save": "on",
+      "formatter": [{ "language_server": { "name": "oxfmt" } }],
+      "language_servers": ["json-language-server", "oxfmt", "..."]
     },
     "JavaScript": {
       "format_on_save": "on",
       "formatter": [
         { "code_action": "source.fixAll.oxc" },
         { "language_server": { "name": "oxfmt" } }
+      ],
+      "language_servers": [
+        "typescript-ls",
+        "!vtsls",
+        "!typescript-language-server",
+        "!eslint",
+        "..."
       ]
-    },
-    "JSON": {
-      "format_on_save": "on",
-      "formatter": [{ "language_server": { "name": "oxfmt" } }]
-    },
-    "JSONC": {
-      "format_on_save": "on",
-      "formatter": [{ "language_server": { "name": "oxfmt" } }]
     },
     "Markdown": {
       "format_on_save": "on",
-      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+      "formatter": [{ "language_server": { "name": "oxfmt" } }],
+      "language_servers": ["oxfmt", "..."]
     },
-    "MDX": {
+    "TOML": {
       "format_on_save": "on",
-      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+      "formatter": [{ "language_server": { "name": "oxfmt" } }],
+      "language_servers": ["oxfmt", "..."]
     },
     "TSX": {
       "format_on_save": "on",
       "formatter": [
         { "code_action": "source.fixAll.oxc" },
         { "language_server": { "name": "oxfmt" } }
+      ],
+      "language_servers": [
+        "typescript-ls",
+        "!vtsls",
+        "!typescript-language-server",
+        "!eslint",
+        "..."
       ]
     },
     "TypeScript": {
@@ -48,36 +66,43 @@
       "formatter": [
         { "code_action": "source.fixAll.oxc" },
         { "language_server": { "name": "oxfmt" } }
+      ],
+      "language_servers": [
+        "typescript-ls",
+        "!vtsls",
+        "!typescript-language-server",
+        "!eslint",
+        "..."
       ]
     },
     "YAML": {
       "format_on_save": "on",
-      "formatter": [{ "language_server": { "name": "oxfmt" } }]
+      "formatter": [{ "language_server": { "name": "oxfmt" } }],
+      "language_servers": ["oxfmt", "..."]
     }
   },
   "lsp": {
     "oxfmt": {
       "initialization_options": {
-        "settings": {
-          "fmt.configPath": "./vite.config.ts"
-        }
+        "settings": { "fmt.configPath": "./vite.config.ts" }
       }
     },
     "oxlint": {
       "initialization_options": {
         "settings": {
           "fixKind": "safe_fix",
-          "typeAware": true,
           "unusedDisableDirectives": "deny"
         }
       }
     },
     "tailwindcss-language-server": {
       "settings": {
-        "experimental": {
-          "configFile": "src/styles/global.css"
-        }
+        "classFunctions": ["cn", "cva"],
+        "experimental": { "configFile": "src/styles/global.css" }
       }
+    },
+    "typescript-ls": {
+      "settings": { "package_version": "7.1.0-beta" }
     }
   }
 }

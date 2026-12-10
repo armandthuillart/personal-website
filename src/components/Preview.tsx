@@ -1,9 +1,8 @@
-import { PreviewCard } from '@base-ui/react/preview-card';
-import { Fragment, type ReactNode } from 'react';
-
-import { Book } from './Book.tsx';
-import { Song } from './Song.tsx';
-import { StudiesTrigger } from './Studies.tsx';
+import { PreviewCard } from "@base-ui/react/preview-card";
+import { Book } from "@components/Book.tsx";
+import { Song } from "@components/Song.tsx";
+import { StudiesTrigger } from "@components/Studies.tsx";
+import { Fragment, type ReactNode } from "react";
 
 export interface PreviewProps {
   education: {
@@ -84,8 +83,8 @@ function PreviewPopup({ payload }: { payload?: Payload }) {
   return (
     <PreviewCard.Portal>
       <PreviewCard.Positioner className="z-50" sideOffset={8}>
-        <PreviewCard.Popup className="relative h-(--popup-height,auto) w-(--popup-width,auto) max-w-125 origin-(--transform-origin) border border-border bg-popover shadow-lg shadow-black/10 outline-none dark:shadow-none">
-          <PreviewCard.Arrow className="relative block h-1.5 w-3 overflow-clip before:absolute before:bottom-0 before:left-1/2 before:h-[calc(6px*sqrt(2))] before:w-[calc(6px*sqrt(2))] before:transform-[translate(-50%,50%)_rotate(45deg)] before:border before:border-border before:bg-popover before:content-[''] data-[side=bottom]:-top-1.5 data-[side=left]:-right-2.25 data-[side=left]:rotate-90 data-[side=right]:-left-2.25 data-[side=right]:-rotate-90 data-[side=top]:-bottom-1.5 data-[side=top]:rotate-180" />
+        <PreviewCard.Popup className="border-border bg-popover relative h-(--popup-height,auto) w-(--popup-width,auto) max-w-125 origin-(--transform-origin) border shadow-lg shadow-black/10 outline-none dark:shadow-none">
+          <PreviewCard.Arrow className="before:border-border before:bg-popover relative block h-1.5 w-3 overflow-clip before:absolute before:bottom-0 before:left-1/2 before:size-[calc(6px*sqrt(2))] before:transform-[translate(-50%,50%)_rotate(45deg)] before:border before:content-[''] data-[side=bottom]:-top-1.5 data-[side=left]:-right-2.25 data-[side=left]:rotate-90 data-[side=right]:-left-2.25 data-[side=right]:-rotate-90 data-[side=top]:-bottom-1.5 data-[side=top]:rotate-180" />
           <PreviewCard.Viewport className="relative overflow-clip **:data-previous:absolute **:data-previous:top-0 **:data-previous:left-0 **:data-previous:w-(--popup-width)">
             {payload?.content}
           </PreviewCard.Viewport>

@@ -1,13 +1,25 @@
 {
+  "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
+    "module": "preserve",
     "paths": {
       "@assets/*": ["./src/assets/*"],
+      "@components/*": ["./src/components/*"],
+      "@lib/*": ["./src/lib/*"],
       "@styles/*": ["./src/styles/*"]
-    }
+    },
+    "target": "es2024",
+    "types": ["astro/client"]
   },
+  "contentMappers": [
+    {
+      "extensions": [".astro"],
+      "package": "@astrojs/ts-content-mapper"
+    }
+  ],
   "exclude": ["dist"],
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"]
+  "include": ["**/*", ".astro/types.d.ts"]
 }

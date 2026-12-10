@@ -1,6 +1,5 @@
-import { type ReactNode, useEffect, useState } from 'react';
-
-import { PreviewTrigger } from './PreviewTrigger.tsx';
+import { PreviewTrigger } from "@components/PreviewTrigger.tsx";
+import { type ReactNode, useEffect, useState } from "react";
 
 interface Props {
   children: ReactNode;
@@ -18,7 +17,7 @@ export function StudiesTrigger({ children, description, images }: Props) {
   );
 }
 
-function Slideshow({ description, images }: Omit<Props, 'children'>) {
+function Slideshow({ description, images }: Omit<Props, "children">) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
