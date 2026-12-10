@@ -1,8 +1,4 @@
 <h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/icon-dark.png">
-    <img src="docs/images/icon.png" alt="Sillage app icon" width="128" height="128">
-  </picture><br>
   Armand Thuillart
 </h1>
 
