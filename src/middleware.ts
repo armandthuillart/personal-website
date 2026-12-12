@@ -15,11 +15,11 @@ const withVaryHeader = (response: Response) => {
   });
 };
 
-export const onRequest = defineMiddleware(async (context, next) => {
-  if (context.url.pathname === "/") {
-    const locale = context.preferredLocale ?? defaultLocale;
-    return withVaryHeader(context.redirect(`/${locale}${context.url.search}`));
+export const onRequest = defineMiddleware(async (ctx, next) => {
+  if (ctx.url.pathname === "/") {
+    const locale = ctx.preferredLocale ?? defaultLocale;
+    return withVaryHeader(ctx.redirect(`/${locale}${ctx.url.search}`));
   }
-  context.locals.lang = context.currentLocale ?? defaultLocale;
+  ctx.locals.lang = ctx.currentLocale ?? defaultLocale;
   return withVaryHeader(await next());
 });

@@ -1,8 +1,25 @@
 @import "tailwindcss";
 
-@theme {
-  --spacing-gutter: 2rem;
+@theme static {
+  --color-danger: #c44;
+  --color-neutral-*: initial;
+  --color-neutral-0: #fff;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #eee;
+  --color-neutral-200: #ddd;
+  --color-neutral-300: #ccc;
+  --color-neutral-400: #aaa;
+  --color-neutral-500: #888;
+  --color-neutral-600: #666;
+  --color-neutral-700: #444;
+  --color-neutral-800: #222;
+  --color-neutral-900: #111;
+  --color-neutral-1000: #000;
+  --color-primary: #36b;
+  --color-success: #181;
+  --color-warning: #fa6;
   --container-content: 37.25rem;
+  --spacing-gutter: 2rem;
 }
 
 @theme inline {
@@ -21,40 +38,55 @@
 }
 
 :root {
-  --background: #fff;
-  --border: #d5d5d4;
-  --border-subtle: #eaeaea;
-  --foreground: #2e2d29;
-  --link: #006cb8;
-  --muted: #f4f4f4;
-  --muted-foreground: #6d6c69;
-  --popover: #fff;
-  --popover-muted: #f4f4f4;
-  --popover-secondary: #eaeaea;
+  --background: var(--color-neutral-0);
+  --foreground: var(--color-neutral-900);
+  --border: var(--color-neutral-200);
+  --border-subtle: var(--color-neutral-100);
+  --muted: var(--color-neutral-50);
+  --muted-foreground: var(--color-neutral-600);
+  --link: var(--color-primary);
+  --popover: var(--color-neutral-0);
+  --popover-muted: var(--color-neutral-50);
+  --popover-secondary: var(--color-neutral-100);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #2e2d29;
-    --border: #585754;
-    --border-subtle: #43423e;
-    --foreground: #fff;
-    --link: #6fc3ff;
-    --muted: #43423e;
-    --muted-foreground: #ababa9;
-    --popover: #43423e;
-    --popover-muted: #585754;
-    --popover-secondary: #6d6c69;
+    --background: var(--color-neutral-800);
+    --foreground: var(--color-neutral-0);
+    --border: var(--color-neutral-700);
+    --border-subtle: var(--color-neutral-800);
+    --muted: var(--color-neutral-800);
+    --muted-foreground: var(--color-neutral-400);
+    --link: #6ae;
+    --popover: var(--color-neutral-800);
+    --popover-muted: var(--color-neutral-700);
+    --popover-secondary: var(--color-neutral-600);
   }
+}
+
+@utility solid {
+  --vh: 10%;
+  --va: 16%;
+  @apply dark:hover:after:bg-black/(--vh) dark:active:after:bg-black/(--va);
 }
 
 @layer base {
   * {
     @apply focus-visible:outline-2 focus-visible:outline-[-webkit-focus-ring-color];
   }
+
   body,
   html {
     @apply overscroll-none;
+  }
+
+  [data-slot="button"] {
+    @apply relative after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:transition-colors hover:after:bg-black/(--vh,4%) active:after:bg-black/(--va,8%) dark:hover:after:bg-white/(--vh,4%) dark:active:after:bg-white/(--va,8%);
+  }
+
+  [data-slot="button"][data-variant]:not([data-variant="outline"], [data-variant="ghost"]) {
+    @apply solid;
   }
 }
 
