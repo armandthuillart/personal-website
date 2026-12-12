@@ -1,0 +1,40 @@
+---
+import PreviewTrigger from "@components/PreviewTrigger.astro";
+
+interface Props {
+  description: string;
+  images: string[];
+}
+
+const SLIDE_SECONDS = 2;
+const FADE_SECONDS = 0.7;
+
+const { description, images } = Astro.props;
+const cycle = images.length * SLIDE_SECONDS;
+const fade = (FADE_SECONDS / cycle) * 100;
+const slot = 100 / images.length;
+const keyframes = `slideshow-${images.length}`;
+---
+
+<style
+  is:inline
+  set:html={`@keyframes ${keyframes}{0%{opacity:0}${fade}%{opacity:1}${slot}%{opacity:1}${slot + fade}%{opacity:0}100%{opacity:0}}`}
+/>
+
+<PreviewTrigger>
+  <slot />
+  <span class="flex w-56 flex-col gap-2 p-2" slot="content">
+    <span class="relative block h-32 overflow-hidden">
+      {images.map((src, index) => (
+        <img
+          alt={description}
+          class="absolute inset-0 size-full object-cover opacity-0 group-focus-within/preview:animate-(--animation) group-hover/preview:animate-(--animation) first:opacity-100"
+          draggable="false"
+          src={src}
+          style={`--animation: ${keyframes} ${cycle}s ease-in-out ${index * SLIDE_SECONDS - FADE_SECONDS}s infinite backwards`}
+        />
+      ))}
+    </span>
+    <span class="text-sm">{description}</span>
+  </span>
+</PreviewTrigger>

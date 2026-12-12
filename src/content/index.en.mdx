@@ -6,7 +6,7 @@ title: Armand Thuillart
 
 import Work from '@components/Work.astro';
 import Posts from '@components/Posts.astro';
-import Footer from '@components/Footer.tsx';
+import Footer from '@components/Footer.astro';
 import Social from '@components/Social.astro';
 
 import Preview from '@components/Preview.astro';
@@ -86,7 +86,6 @@ I founded [Dimsight](https://www.dimsight.com/), a sales intelligence software f
 <Posts label="Article" title="Milestones" />
 
 <Footer
-  client:load
   locale="en"
   quotes={[
     'The only limit is yourself',

@@ -82,3 +82,42 @@
       #0000 100%
     );
 }
+
+@theme {
+  --animate-clock: clock 86400s steps(1440, end) infinite;
+
+  @keyframes clock {
+    to {
+      --clock: 1440;
+    }
+  }
+}
+
+@property --clock {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --hour {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --minute {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --period {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@counter-style day-period {
+  system: fixed 0;
+  symbols: "AM" "PM";
+}
