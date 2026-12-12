@@ -27,6 +27,7 @@ const keyframes = `slideshow-${images.length}`;
     <span class="relative block h-32 overflow-hidden">
       {images.map((src, index) => (
         <img
+          loading="lazy"
           alt={description}
           class="absolute inset-0 size-full object-cover opacity-0 group-focus-within/preview:animate-(--animation) group-hover/preview:animate-(--animation) first:opacity-100"
           draggable="false"
