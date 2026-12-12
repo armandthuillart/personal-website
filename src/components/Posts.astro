@@ -45,22 +45,3 @@ const posts = await getPosts(lang);
     ))}
   </div>
 </section>
-
-<script>
-  const siblings = {
-    ArrowDown: "nextElementSibling",
-    ArrowUp: "previousElementSibling",
-  } as const;
-
-  document.addEventListener("keydown", (event) => {
-    const { key, target } = event;
-    if (!(target instanceof HTMLAnchorElement) || !(key in siblings)) return;
-    if (!target.parentElement?.matches("[data-posts]")) return;
-
-    const next = target[siblings[key as keyof typeof siblings]];
-    if (!(next instanceof HTMLAnchorElement)) return;
-
-    event.preventDefault();
-    next.focus();
-  });
-</script>

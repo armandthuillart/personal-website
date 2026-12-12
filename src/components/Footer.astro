@@ -1,0 +1,60 @@
+---
+interface Props {
+  locale: "en" | "fr";
+  quotes: string[];
+  timeZone: string;
+}
+
+const QUOTE_SECONDS = 12;
+
+const { locale, quotes, timeZone } = Astro.props;
+
+const parts = new Intl.DateTimeFormat(locale === "en" ? "en-US" : "fr-FR", {
+  hour: "numeric",
+  hour12: locale === "en",
+  hourCycle: locale === "en" ? "h12" : "h23",
+  minute: "2-digit",
+  second: "2-digit",
+  timeZone,
+  timeZoneName: "shortOffset",
+}).formatToParts(new Date());
+const part = (type: Intl.DateTimeFormatPartTypes, fallback: string) =>
+  parts.find((p) => p.type === type)?.value ?? fallback;
+
+const hour = part("hour", "12");
+const minute = part("minute", "00");
+const period = part("dayPeriod", "AM");
+const offset = part("timeZoneName", "UTC")
+  .replace(/^(?:GMT|UTC)/, "GMT")
+  .replace("−", "-");
+const slot = 100 / quotes.length;
+---
+
+<style
+  is:inline
+  set:html={`@keyframes quotes-${quotes.length}{0%,${slot}%{visibility:visible}${slot + 0.001}%,100%{visibility:hidden}}`}
+/>
+
+<footer class="text-muted-foreground flex flex-col text-sm">
+  <span class="grid">
+    {quotes.map((quote, index) => (
+      <span
+        class="invisible col-start-1 row-start-1 animate-(--animation)"
+        style={`--animation: quotes-${quotes.length} ${quotes.length * QUOTE_SECONDS}s linear ${index === 0 ? 0 : (index - quotes.length) * QUOTE_SECONDS}s infinite`}
+      >
+        {quote}
+      </span>
+    ))}
+  </span>
+  <span
+    class:list={[
+      "animate-clock [animation-delay:var(--start)] supports-[width:mod(1px,1px)]:before:[--minute:mod(var(--clock),60)]",
+      locale === "en"
+        ? "supports-[width:mod(1px,1px)]:before:content-[counter(hour)_':'_counter(minute,decimal-leading-zero)_'_'_counter(period,day-period)_'_'_var(--offset)] supports-[width:mod(1px,1px)]:before:[--hour:calc(mod(round(down,var(--clock)/60,1)+11,12)+1)] supports-[width:mod(1px,1px)]:before:[--period:round(down,var(--clock)/720,1)] supports-[width:mod(1px,1px)]:before:[counter-reset:hour_var(--hour)_minute_var(--minute)_period_var(--period)]"
+        : "supports-[width:mod(1px,1px)]:before:content-[counter(hour,decimal-leading-zero)_':'_counter(minute,decimal-leading-zero)_'_'_var(--offset)] supports-[width:mod(1px,1px)]:before:[--hour:round(down,var(--clock)/60,1)] supports-[width:mod(1px,1px)]:before:[counter-reset:hour_var(--hour)_minute_var(--minute)]",
+    ]}
+    style={`--start: -${((Number(hour) % (locale === "en" ? 12 : 24)) + (period === "PM" ? 12 : 0)) * 3600 + Number(minute) * 60 + Number(part("second", "0"))}s; --offset: "${offset}"`}
+  >
+    <span class="supports-[width:mod(1px,1px)]:hidden">{`${hour}:${minute}${locale === "en" ? ` ${period}` : ""} ${offset}`}</span>
+  </span>
+</footer>

@@ -1,0 +1,52 @@
+---
+import songImage from "@assets/images/music-cover.webp?url";
+import PreviewTrigger from "@components/PreviewTrigger.astro";
+
+const songUrl = "https://music.apple.com/fr/album/til-the-morning/1767985858?i=1767987064";
+
+interface Props {
+  description: string;
+  title: string;
+}
+
+const { description, title } = Astro.props;
+---
+
+<PreviewTrigger href={songUrl}>
+  {title}
+  <a
+    class="group flex w-50 flex-col gap-2 p-2"
+    href={songUrl}
+    rel="noopener noreferrer"
+    slot="content"
+    target="_blank"
+  >
+    <span class="bg-popover-muted group-hover:bg-popover-secondary relative block overflow-hidden p-1 pr-4">
+      <span class="border-border absolute -bottom-2 -left-3.5 block size-16 shrink-0 animate-[spin_2.8s_linear_infinite] overflow-hidden rounded-full border">
+        <img
+          alt="Royal Otis (Til The Morning)"
+          class="relative z-1 scale-105"
+          decoding="async"
+          draggable="false"
+          height="100"
+          loading="lazy"
+          src={songImage}
+          width="100"
+        />
+        <span class="bg-background absolute top-1/2 left-1/2 z-2 block size-4 -translate-1/2 rounded-full shadow-[inset_0_0_0_1px_#fff,inset_0_0_0_4px_#ababa9]"></span>
+      </span>
+
+      <span class="flex flex-col -space-y-0.5 pt-0.5 pb-1 pl-15">
+        <span class="flex gap-0.5">
+          <span class="min-w-0 truncate text-[0.8125rem]/normal">Til The Morning</span>
+          <span class="text-popup-muted-foreground translate-y-0.75 font-[system-ui] text-xs transition-transform duration-200 ease-[ease] group-hover:translate-x-0.5 group-hover:translate-y-0">
+            ↗
+          </span>
+        </span>
+        <span class="text-muted-foreground text-xs">Royal Otis</span>
+      </span>
+    </span>
+
+    <span class="text-sm">{description}</span>
+  </a>
+</PreviewTrigger>

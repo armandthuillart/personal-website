@@ -1,35 +1,70 @@
 ---
 import type { ImageMetadata } from "astro";
 
-import {
-  Preview as PreviewIsland,
-  type PreviewProps,
-  type PreviewStudy,
-} from "@components/Preview.tsx";
+import Book from "@components/Book.astro";
+import Song from "@components/Song.astro";
+import Studies from "@components/Studies.astro";
 import { getImage } from "astro:assets";
 
+interface Study {
+  description: string;
+  images: ImageMetadata[];
+  label: string;
+}
+
 interface Props {
-  education: Omit<PreviewProps["education"], "items"> & {
-    items: (Omit<PreviewStudy, "images"> & { images: ImageMetadata[] })[];
+  education: {
+    after: string;
+    before: string;
+    items: Study[];
+    separators: string[];
   };
-  hobbies: PreviewProps["hobbies"];
+  hobbies: {
+    afterSong: string;
+    beforeBook: string;
+    betweenBookAndSong: string;
+    book: {
+      children: string;
+      cover: string;
+      coverAlt: string;
+      description: string;
+      href: string;
+    };
+    song: {
+      description: string;
+      title: string;
+    };
+  };
 }
 
 const { education, hobbies } = Astro.props;
-const items: PreviewStudy[] = await Promise.all(
+const items = await Promise.all(
   education.items.map(async ({ images, ...study }) => ({
     ...study,
     images: await Promise.all(
-      images.map(async (image) => {
-        const optimizedImage = await getImage({
-          src: image,
-          width: 448,
-        });
-        return optimizedImage.src;
-      }),
+      images.map(async (image) => (await getImage({ src: image, width: 448 })).src),
     ),
   })),
 );
 ---
 
-<PreviewIsland client:load education={{ ...education, items }} hobbies={hobbies} />
+<p>
+  {education.before}
+  {items.map((study, index) => (
+    <Fragment>
+      {index > 0 ? education.separators[index - 1] : null}
+      <Studies description={study.description} images={study.images}>
+        {study.label}
+      </Studies>
+    </Fragment>
+  ))}
+  {education.after}
+</p>
+
+<p>
+  {hobbies.beforeBook}
+  <Book {...hobbies.book}>{hobbies.book.children}</Book>
+  {hobbies.betweenBookAndSong}
+  <Song {...hobbies.song} />
+  {hobbies.afterSong}
+</p>

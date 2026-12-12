@@ -6,7 +6,7 @@ title: Armand Thuillart
 
 import Work from '@components/Work.astro';
 import Posts from '@components/Posts.astro';
-import Footer from '@components/Footer.tsx';
+import Footer from '@components/Footer.astro';
 import Social from '@components/Social.astro';
 
 import Preview from '@components/Preview.astro';
@@ -86,7 +86,6 @@ J’ai créé [Dimsight](https://www.dimsight.com/), logiciel d’intelligence c
 <Posts label="Article" title="Événements" />
 
 <Footer
-  client:load
   locale="fr"
   quotes={[
     'La seule limite, c’est toi',
