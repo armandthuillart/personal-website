@@ -23,7 +23,7 @@ const { cover, coverAlt, description, href } = Astro.props;
     <span class="group @container block w-42 scale-90 perspective-[900px]">
       <span class="relative block h-60 w-full transition-transform duration-250 ease-out transform-3d group-hover:-translate-x-2 group-hover:scale-[106.6%] group-hover:-rotate-y-20">
         <span class="bg-muted shadow-book relative block h-full translate-z-0 overflow-hidden rounded-l-md rounded-r-sm after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-black/10 after:shadow-[inset_0_1px_2px_#ffffff4d]">
-          <img alt={coverAlt} class="size-full object-fill" src={cover} />
+          <img alt={coverAlt} class="size-full object-fill" loading="lazy" src={cover} />
           <span class="book-spine absolute inset-y-0 left-0 w-82/1000 mix-blend-overlay"></span>
         </span>
         <span class="absolute top-0.75 left-[calc(100%-4px)] h-[calc(100%-6px)] w-[calc(29cqw-2px)] origin-left rotate-y-90 bg-[linear-gradient(90deg,#eaeaea_0%,#0000_70%),linear-gradient(#fff,#fafafa)]"></span>
